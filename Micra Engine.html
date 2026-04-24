@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CR14DE Interactive Service Guide</title>
+    <style>
+        :root {
+            --primary: #1a1a2e;
+            --secondary: #16213e;
+            --accent: #e94560;
+            --accent-light: #ff6b6b;
+            --success: #0f3460;
+            --text: #eaeaea;
+            --text-dim: #a0a0a0;
+            --card-bg: #0f3460;
+            --hover: #1a1a40;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--primary);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
+            padding: 2rem;
+            text-align: center;
+            border-bottom: 3px solid var(--accent);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(90deg, var(--text), var(--accent-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header p {
+            color: var(--text-dim);
+            font-size: 1.1rem;
+        }
+
+        .engine-badge {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Search */
+        .search-container {
+            max-width: 600px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            position: relative;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            font-size: 1.1rem;
+            border: 2px solid var(--secondary);
+            border-radius: 50px;
+            background: var(--secondary);
+            color: var(--text);
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .search-box:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 20px rgba(233, 69, 96, 0.2);
+        }
+
+        .search-box::placeholder {
+            color: var(--text-dim);
+        }
+
+        /* Layout */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 2rem;
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            position: sticky;
+            top: 140px;
+            height: calc(100vh - 160px);
+            overflow-y: auto;
+            background: var(--secondary);
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .nav-category {
+            margin-bottom: 1.5rem;
+        }
+
+        .nav-category-title {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent);
+            margin-bottom: 0.8rem;
+            font-weight: 700;
+        }
+
+        .nav-item {
+            padding: 0.7rem 1rem;
+            margin-bottom: 0.3rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border-left: 3px solid transparent;
+        }
+
+        .nav-item:hover {
+            background: var(--hover);
+            border-left-color: var(--accent);
+        }
+
+        .nav-item.active {
+            background: var(--card-bg);
+            border-left-color: var(--accent);
+            font-weight: 600;
+        }
+
+        .nav-icon {
+            font-size: 1.2rem;
+            width: 24px;
+            text-align: center;
+        }
+
+        /* Main Content */
+        .content {
+            min-height: calc(100vh - 200px);
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-header {
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--secondary);
+        }
+
+        .section-header h2 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .section-header p {
+            color: var(--text-dim);
+            font-size: 1.1rem;
+        }
+
+        /* Cards */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: var(--secondary);
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border-color: var(--accent);
+        }
+
+        .card h3 {
+            color: var(--accent-light);
+            margin-bottom: 0.8rem;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card p {
+            color: var(--text-dim);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .card-meta {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* Procedure Steps */
+        .procedure {
+            background: var(--secondary);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .procedure h3 {
+            color: var(--accent-light);
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .step {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.2rem;
+            padding: 1rem;
+            background: rgba(0,0,0,0.2);
+            border-radius: 12px;
+            border-left: 3px solid var(--accent);
+        }
+
+        .step-number {
+            background: var(--accent);
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .step-content {
+            flex: 1;
+        }
+
+        .step-content strong {
+            color: var(--text);
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+
+        .step-content p {
+            color: var(--text-dim);
+            font-size: 0.95rem;
+        }
+
+        .warning {
+            background: rgba(233, 69, 96, 0.1);
+            border: 1px solid var(--accent);
+            border-radius: 12px;
+            padding: 1rem;
+            margin: 1rem 0;
+            display: flex;
+            gap: 0.8rem;
+            align-items: flex-start;
+        }
+
+        .warning-icon {
+            font-size: 1.5rem;
+            color: var(--accent);
+        }
+
+        .warning-text {
+            color: var(--text);
+            font-size: 0.95rem;
+        }
+
+        /* Torque Table */
+        .torque-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            background: var(--secondary);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .torque-table th {
+            background: var(--card-bg);
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: var(--accent-light);
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        .torque-table td {
+            padding: 1rem;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            color: var(--text);
+        }
+
+        .torque-table tr:hover td {
+            background: rgba(255,255,255,0.02);
+        }
+
+        .torque-value {
+            font-family: 'Courier New', monospace;
+            background: rgba(0,0,0,0.3);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            color: var(--accent-light);
+            font-weight: 700;
+        }
+
+        /* Specs Grid */
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .spec-item {
+            background: var(--secondary);
+            padding: 1.2rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .spec-label {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.3rem;
+        }
+
+        .spec-value {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        /* Tools List */
+        .tools-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .tool-tag {
+            background: var(--card-bg);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Mobile */
+        @media (max-width: 968px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                position: relative;
+                top: 0;
+                height: auto;
+                max-height: 60vh;
+                margin-bottom: 1rem;
+            }
+            
+            .header h1 {
+                font-size: 1.8rem;
+            }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--primary);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-light);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-dim);
+            font-size: 1.2rem;
+        }
+
+        .highlight {
+            background: rgba(233, 69, 96, 0.3);
+            padding: 0 2px;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <h1>🔧 CR14DE Interactive Guide</h1>
+        <p>Nissan 1.4L DOHC 16V Engine (2002–2013) — Task-Based Service Manual</p>
+        <span class="engine-badge">Micra K12 / Note / Cube</span>
+    </header>
+
+    <div class="search-container">
+        <input type="text" class="search-box" id="searchBox" placeholder="Search tasks, specs, or procedures... (e.g., 'timing chain', 'oil change', 'torque')">
+    </div>
+
+    <div class="container">
+        <aside class="sidebar">
+            <div class="nav-category">
+                <div class="nav-category-title">Quick Tasks</div>
+                <div class="nav-item active" onclick="showSection('overview')">
+                    <span class="nav-icon">📋</span> Overview & Specs
+                </div>
+                <div class="nav-item" onclick="showSection('oil-change')">
+                    <span class="nav-icon">🛢️</span> Oil & Filter Change
+                </div>
+                <div class="nav-item" onclick="showSection('spark-plugs')">
+                    <span class="nav-icon">⚡</span> Spark Plugs / Coils
+                </div>
+                <div class="nav-item" onclick="showSection('timing-chain')">
+                    <span class="nav-icon">⛓️</span> Timing Chain
+                </div>
+                <div class="nav-item" onclick="showSection('cooling')">
+                    <span class="nav-icon">❄️</span> Cooling System
+                </div>
+            </div>
+
+            <div class="nav-category">
+                <div class="nav-category-title">Engine Mechanical</div>
+                <div class="nav-item" onclick="showSection('cylinder-head')">
+                    <span class="nav-icon">🔩</span> Cylinder Head
+                </div>
+                <div class="nav-item" onclick="showSection('pistons')">
+                    <span class="nav-icon">🔲</span> Pistons & Rods
+                </div>
+                <div class="nav-item" onclick="showSection('crankshaft')">
+                    <span class="nav-icon">🔄</span> Crankshaft & Mains
+                </div>
+                <div class="nav-item" onclick="showSection('vtc')">
+                    <span class="nav-icon">🎚️</span> VTC System
+                </div>
+            </div>
+
+            <div class="nav-category">
+                <div class="nav-category-title">Data & Reference</div>
+                <div class="nav-item" onclick="showSection('torque-specs')">
+                    <span class="nav-icon">🔧</span> Torque Specifications
+                </div>
+                <div class="nav-item" onclick="showSection('maintenance')">
+                    <span class="nav-icon">📅</span> Maintenance Schedule
+                </div>
+                <div class="nav-item" onclick="showSection('troubleshooting')">
+                    <span class="nav-icon">🔍</span> Troubleshooting
+                </div>
+            </div>
+        </aside>
+
+        <main class="content" id="contentArea">
+
+            <!-- OVERVIEW -->
+            <section id="overview" class="section active">
+                <div class="section-header">
+                    <h2><span>📋</span> Engine Overview</h2>
+                    <p>Key specifications and technical data for the Nissan CR14DE</p>
+                </div>
+
+                <div class="specs-grid">
+                    <div class="spec-item">
+                        <div class="spec-label">Displacement</div>
+                        <div class="spec-value">1,386 cc (1.4L)</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">Configuration</div>
+                        <div class="spec-value">Inline-4, DOHC 16V</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">Bore x Stroke</div>
+                        <div class="spec-value">73.0 x 82.8 mm</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">Compression Ratio</div>
+                        <div class="spec-value">9.8:1 / 9.9:1</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">Power Output</div>
+                        <div class="spec-value">88–98 PS @ 5,600–6,000 rpm</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">Torque</div>
+                        <div class="spec-value">136–137 Nm @ 3,200 rpm</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">Firing Order</div>
+                        <div class="spec-value">1-3-4-2</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">Fuel System</div>
+                        <div class="spec-value">Multi-Point Injection</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">Valvetrain</div>
+                        <div class="spec-value">VTC (Intake Cam)</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">Block Material</div>
+                        <div class="spec-value">Aluminum Alloy</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">Head Material</div>
+                        <div class="spec-value">Aluminum DOHC</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">Production</div>
+                        <div class="spec-value">2002 – 2013</div>
+                    </div>
+                </div>
+
+                <div class="warning">
+                    <span class="warning-icon">⚠️</span>
+                    <div class="warning-text">
+                        <strong>Important:</strong> This engine features an electronic throttle body and VTC (Variable Timing Control) on the intake camshaft. Always disconnect the battery before performing major service to avoid ECU calibration issues.
+                    </div>
+                </div>
+
+                <div class="card-grid">
+                    <div class="card" onclick="showSection('oil-change')">
+                        <h3>🛢️ Routine Service</h3>
+                        <p>Oil change, filter replacement, and fluid checks. Recommended every 5,000–7,500 miles depending on conditions.</p>
+                        <div class="card-meta">
+                            <span>Difficulty: Easy</span>
+                            <span>Time: 30 min</span>
+                        </div>
+                    </div>
+                    <div class="card" onclick="showSection('timing-chain')">
+                        <h3>⛓️ Timing Chain</h3>
+                        <p>Chain inspection, tensioner service, and timing verification. Listen for rattle on cold start.</p>
+                        <div class="card-meta">
+                            <span>Difficulty: Hard</span>
+                            <span>Time: 4–6 hrs</span>
+                        </div>
+                    </div>
+                    <div class="card" onclick="showSection('spark-plugs')">
+                        <h3>⚡ Ignition Service</h3>
+                        <p>Coil-on-plug replacement and spark plug service. Misfires often caused by coil degradation.</p>
+                        <div class="card-meta">
+                            <span>Difficulty: Medium</span>
+                            <span>Time: 1 hr</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- OIL CHANGE -->
+            <section id="oil-change" class="section">
+                <div class="section-header">
+                    <h2><span>🛢️</span> Oil & Filter Change</h2>
+                    <p>Standard maintenance procedure for the CR14DE</p>
+                </div>
+
+                <div class="procedure">
+                    <h3>Required Tools & Materials</h3>
+                    <div class="tools-list">
+                        <span class="tool-tag">14mm socket (drain plug)</span>
+                        <span class="tool-tag">Oil filter wrench</span>
+                        <span class="tool-tag">Torque wrench</span>
+                        <span class="tool-tag">3.5L 5W-30 API SN</span>
+                        <span class="tool-tag">New drain plug washer</span>
+                        <span class="tool-tag">New oil filter</span>
+                        <span class="tool-tag">Funnel</span>
+                        <span class="tool-tag">Drain pan</span>
+                    </div>
+                </div>
+
+                <div class="procedure">
+                    <h3>Step-by-Step Procedure</h3>
+                    
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <strong>Warm Up Engine</strong>
+                            <p>Run engine for 3–5 minutes to warm the oil. Warm oil drains faster and carries more contaminants. Do not overheat.</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <strong>Safety Preparation</strong>
+                            <p>Park on level ground. Engage parking brake. Place wheel chocks. Raise front of vehicle securely on jack stands if necessary.</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <strong>Drain Old Oil</strong>
+                            <p>Remove oil filler cap (allows air flow). Position drain pan. Remove 14mm drain plug at bottom of oil pan. Allow 10–15 minutes for complete drainage.</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <strong>Replace Drain Plug</strong>
+                            <p>Install new aluminum crush washer on drain plug. Thread by hand to prevent cross-threading. Torque to <span class="torque-value">25–34 Nm (18–25 ft-lb)</span>.</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <div class="step-content">
+                            <strong>Replace Oil Filter</strong>
+                            <p>Remove old filter using wrench. Clean mounting surface. Apply thin film of new oil to new filter gasket. Install hand-tight plus 3/4 turn. Do not overtighten.</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">6</div>
+                        <div class="step-content">
+                            <strong>Fill New Oil</strong>
+                            <p>Add approximately 3.0L of 5W-30. Wait 2 minutes, check dipstick. Total capacity is ~3.5L (including filter). Do not overfill.</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">7</div>
+                        <div class="step-content">
+                            <strong>Verify & Check</strong>
+                            <p>Start engine, check for leaks at filter and drain plug. Shut off, wait 5 minutes, recheck level. Top up if necessary.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="warning">
+                    <span class="warning-icon">⚠️</span>
+                    <div class="warning-text">
+                        <strong>Overfill Warning:</strong> Overfilling can cause crankshaft frothing and VTC system malfunction. Always fill to the upper mark on the dipstick, never above.
+                    </div>
+                </div>
+            </section>
+
+            <!-- SPARK PLUGS -->
+            <section id="spark-plugs" class="section">
+                <div class="section-header">
+                    <h2><span>⚡</span> Spark Plugs & Ignition Coils</h2>
+                    <p>Coil-on-plug replacement and spark plug service</p>
+                </div>
+
+                <div class="procedure">
+                    <h3>Required Tools</h3>
+                    <div class="tools-list">
+                        <span class="tool-tag">10mm socket (coil bolts)</span>
+                        <span class="tool-tag">14mm deep spark plug socket</span>
+                        <span class="tool-tag">3/8" ratchet with extension</span>
+                        <span class="tool-tag">Torque wrench</span>
+                        <span class="tool-tag">Dielectric grease</span>
+                        <span class="tool-tag">NGK LZKAR6AP-11 or equivalent</span>
+                        <span class="tool-tag">Compressed air</span>
+                    </div>
+                </div>
+
+                <div class="procedure">
+                    <h3>Replacement Procedure</h3>
+                    
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <strong>Access Components</strong>
+                            <p>Remove plastic engine cover (if equipped). Disconnect negative battery terminal. Remove ignition coil harness connectors.</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <strong>Remove Coils</strong>
+                            <p>Remove 10mm bolts securing each coil. Gently twist and pull coils straight up. Inspect boots for oil contamination (indicates valve cover gasket leak).</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <strong>Blow Out Debris</strong>
+                            <p>Use compressed air to clean spark plug tubes. Prevents dirt from falling into cylinders when removing plugs.</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <strong>Remove Spark Plugs</strong>
+                            <p>Use 14mm deep socket with extension. Turn counter-clockwise. Inspect old plugs for fouling, oil deposits, or electrode wear. Gap new plugs to <span class="torque-value">1.1mm (0.043 in)</span>.</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <div class="step-content">
+                            <strong>Install New Plugs</strong>
+                            <p>Thread by hand to prevent cross-threading. Torque to <span class="torque-value">20–25 Nm (15–18 ft-lb)</span>. Apply dielectric grease to coil boots.</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">6</div>
+                        <div class="step-content">
+                            <strong>Reinstall Coils</strong>
+                            <p>Push coils firmly onto plugs. Install bolts and torque to <span class="torque-value">8–10 Nm (6–7 ft-lb)</span>. Reconnect harness. Reconnect battery.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="warning">
+                    <span class="warning-icon">⚠️</span>
+                    <div class="warning-text">
+                        <strong>Coil Order:</strong> This engine uses a waste-spark or individual coil-on-plug system. Do not mix up coil connectors — they are paired to specific cylinders.
+                    </div>
+                </div>
+            </section>
+
+            <!-- TIMING CHAIN -->
+            <section id="timing-chain" class="section">
+                <div class="section-header">
+                    <h2><span>⛓️</span> Timing Chain Service</h2>
+                    <p>Chain inspection, tensioner replacement, and timing verification</p>
+                </div>
+
+                <div class="procedure">
+                    <h3>Required Tools</h3>
+                    <div class="tools-list">
+                        <span class="tool-tag">Crankshaft pulley holder</span>
+                        <span class="tool-tag">Harmonic balancer puller</span>
+                        <span class="tool-tag">Timing chain locking tools</span>
+                        <span class="tool-tag">Torque angle gauge</span>
+                        <span class="tool-tag">New tensioner gasket</span>
+                        <span class="tool-tag">RTV sealant</span>
+                    </div>
+                </div>
+
+                <div class="procedure">
+                    <h3>Timing Chain Replacement</h3>
+                    
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <strong>Preparation</strong>
+                            <p>Disconnect battery. Remove engine mount, drive belts, crankshaft pulley (torque <span class="torque-value">132–152 Nm</span>), and timing chain cover. Drain coolant.</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <strong>Set to TDC</strong>
+                            <p>Rotate crankshaft clockwise until timing marks align. Cylinder #1 at TDC on compression stroke. Install crankshaft locking pin.</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <strong>Remove Old Chain</strong>
+                            <p>Remove chain tensioner (watch for spring pressure). Remove chain guides. Remove cam sprocket bolts (hold cam with wrench). Remove old chain.</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <strong>Install New Chain</strong>
+                            <p>Match colored links to timing marks on sprockets. Install crankshaft sprocket with chain. Install cam sprockets with aligned marks.</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <div class="step-content">
+                            <strong>Tension & Verify</strong>
+                            <p>Install new tensioner. Release tensioner pin. Rotate engine 2 full turns by hand. Re-verify timing marks align perfectly.</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">6</div>
+                        <div class="step-content">
+                            <strong>Reassembly</strong>
+                            <p>Cam sprocket bolts torque: <span class="torque-value">78–88 Nm (58–65 ft-lb)</span>. Reinstall cover with RTV sealant. Refill coolant. Run and check for leaks/noises.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="warning">
+                    <span class="warning-icon">⚠️</span>
+                    <div class="warning-text">
+                        <strong>Interference Engine:</strong> The CR14DE is an interference design. If timing is incorrect, valves will contact pistons causing catastrophic damage. Triple-check marks before cranking.
+                    </div>
+                </div>
+            </section>
+
+            <!-- COOLING -->
+            <section id="cooling" class="section">
+                <div class="section-header">
+                    <h2><span>❄️</span> Cooling System</h2>
+                    <p>Coolant replacement, thermostat, and water pump service</p>
+                </div>
+
+                <div class="specs-grid">
+                    <div class="spec-item">
+                        <div class="spec-label">Coolant Capacity</div>
+                        <div class="spec-value">~5.5L total</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">Coolant Type</div>
+                        <div class="spec-value">Nissan Long Life (blue) or equivalent</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">Thermostat Opening</div>
+                        <div class="spec-value">82–86°C (180–187°F)</div>
+                    </div>
+                </div>
+
+                <div class="procedure">
+                    <h3>Coolant Drain & Refill</h3>
+                    
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <strong>Drain System</strong>
+                            <p>Ensure engine is cool. Open radiator cap. Open drain cock at bottom of radiator. Remove engine block drain plug (if equipped) for complete drain.</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <strong>Flush (Optional)</strong>
+                            <p>Close drains. Fill with distilled water. Run engine to thermostat opening. Drain again. Repeat until water runs clear.</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <strong>Refill</strong>
+                            <p>Close all drains. Fill slowly with 50/50 premixed coolant to bleed air. Fill radiator to neck, reservoir to MAX line.</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <strong>Bleed Air</strong>
+                            <p>Run engine with heater on max and cap off. Add coolant as level drops. When thermostat opens, bubbles should stop. Install cap.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CYLINDER HEAD -->
+            <section id="cylinder-head" class="section">
+                <div class="section-header">
+                    <h2><span>🔩</span> Cylinder Head Service</h2>
+                    <p>Head removal, gasket replacement, and torque procedure</p>
+                </div>
+
+                <div class="procedure">
+                    <h3>Head Bolt Torque Sequence (Critical)</h3>
+                    
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <strong>Initial Torque</strong>
+                            <p>Torque all bolts in sequence (center outward) to: <span class="torque-value">61.7–71.7 Nm (46–52 ft-lb)</span></p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <strong>Loosen Completely</strong>
+                            <p>Loosen ALL bolts fully in reverse sequence. This seats the gasket evenly.</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <strong>Retorque Base</strong>
+                            <p>Retorque in sequence to: <span class="torque-value">22.5–32.5 Nm (17–23 ft-lb)</span></p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <strong>Angle Tighten</strong>
+                            <p>Turn all bolts <span class="torque-value">90–95°</span> in sequence using angle gauge. This is a torque-to-yield procedure — bolts are single-use.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="warning">
+                    <span class="warning-icon">⚠️</span>
+                    <div class="warning-text">
+                        <strong>Torque-to-Yield:</strong> Head bolts MUST be replaced after removal. Do not reuse old bolts. Failure to replace will result in uneven clamping and head gasket failure.
+                    </div>
+                </div>
+            </section>
+
+            <!-- PISTONS -->
+            <section id="pistons" class="section">
+                <div class="section-header">
+                    <h2><span>🔲</span> Pistons & Connecting Rods</h2>
+                    <p>Rod bearing service and piston specifications</p>
+                </div>
+
+                <div class="specs-grid">
+                    <div class="spec-item">
+                        <div class="spec-label">Bore Diameter</div>
+                        <div class="spec-value">73.0 mm (standard)</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">Piston-to-Bore</div>
+                        <div class="spec-value">0.02–0.04 mm</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">Ring Gap (Top)</div>
+                        <div class="spec-value">0.20–0.35 mm</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">Ring Gap (2nd)</div>
+                        <div class="spec-value">0.35–0.50 mm</div>
+                    </div>
+                </div>
+
+                <div class="procedure">
+                    <h3>Connecting Rod Bearing Torque</h3>
+                    
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <strong>Step 1 Torque</strong>
+                            <p>Torque rod cap nuts to: <span class="torque-value">13.7–15.7 Nm (10–11.5 ft-lb)</span></p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <strong>Step 2 Angle</strong>
+                            <p>Turn nuts additional <span class="torque-value">45–50°</span> using angle gauge. Cap orientation marks must face outward (toward flywheel side on #1).</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CRANKSHAFT -->
+            <section id="crankshaft" class="section">
+                <div class="section-header">
+                    <h2><span>🔄</span> Crankshaft & Main Bearings</h2>
+                    <p>Main bearing cap procedure and end play specs</p>
+                </div>
+
+                <div class="procedure">
+                    <h3>Main Bearing Cap Torque</h3>
+                    
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <strong>Initial Torque</strong>
+                            <p>Torque all main cap bolts in sequence (center caps first, work outward) to: <span class="torque-value">24.5–30.3 Nm (18–22 ft-lb)</span></p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <strong>Angle Tighten</strong>
+                            <p>Turn all bolts <span class="torque-value">95–100°</span> additional. Use angle gauge. Verify crankshaft rotates smoothly by hand after each cap.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="specs-grid">
+                    <div class="spec-item">
+                        <div class="spec-label">Crankshaft End Play</div>
+                        <div class="spec-value">0.05–0.25 mm</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">Oil Clearance (Mains)</div>
+                        <div class="spec-value">0.020–0.042 mm</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">Oil Clearance (Rods)</div>
+                        <div class="spec-value">0.020–0.048 mm</div>
+                    </div>
+                </div>
+
+                <div class="procedure">
+                    <h3>Crankshaft Pulley Bolt</h3>
+                    <p>Critical: This bolt requires extremely high torque.</p>
+                    <div class="step">
+                        <div class="step-number">!</div>
+                        <div class="step-content">
+                            <strong>Installation Torque</strong>
+                            <p>Torque to <span class="torque-value">132–152 Nm (98–112 ft-lb)</span>. Use crankshaft holder tool to prevent rotation. Do not use impact gun for final torque.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VTC -->
+            <section id="vtc" class="section">
+                <div class="section-header">
+                    <h2><span>🎚️</span> VTC System (Variable Timing Control)</h2>
+                    <p>Intake camshaft timing control service</p>
+                </div>
+
+                <div class="warning">
+                    <span class="warning-icon">⚠️</span>
+                    <div class="warning-text">
+                        <strong>Oil Quality Critical:</strong> VTC operation depends entirely on clean engine oil. Dirty oil causes VTC solenoid clogging and rattle on startup. Use only specified 5W-30.
+                    </div>
+                </div>
+
+                <div class="procedure">
+                    <h3>VTC Solenoid Cleaning / Replacement</h3>
+                    
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <strong>Locate Solenoid</strong>
+                            <p>VTC solenoid is mounted on the intake camshaft cover, near the timing chain. Disconnect electrical connector.</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <strong>Remove & Inspect</strong>
+                            <p>Remove 10mm bolt. Pull solenoid straight out. Check screen for debris. Clean with brake cleaner if clogged. Replace O-ring.</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <strong>Test Operation</strong>
+                            <p>Apply 12V to solenoid — should click sharply. If sluggish or silent, replace solenoid. Reinstall with new O-ring.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TORQUE SPECS -->
+            <section id="torque-specs" class="section">
+                <div class="section-header">
+                    <h2><span>🔧</span> Complete Torque Specifications</h2>
+                    <p>Quick reference for all major fasteners</p>
+                </div>
+
+                <table class="torque-table">
+                    <thead>
+                        <tr>
+                            <th>Component</th>
+                            <th>Nm</th>
+                            <th>kg·m</th>
+                            <th>ft-lb</th>
+                            <th>Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Main Bearing Caps</td>
+                            <td><span class="torque-value">24.5–30.3 + 95–100°</span></td>
+                            <td>2.5–3.0 + 95–100°</td>
+                            <td>18–22 + 95–100°</td>
+                            <td>Angle gauge required</td>
+                        </tr>
+                        <tr>
+                            <td>Connecting Rod Nuts</td>
+                            <td><span class="torque-value">13.7–15.7 + 45–50°</span></td>
+                            <td>1.4–1.6 + 45–50°</td>
+                            <td>10–11.5 + 45–50°</td>
+                            <td>Cap marks face out</td>
+                        </tr>
+                        <tr>
+                            <td>Cylinder Head Bolts</td>
+                            <td><span class="torque-value">61.7–71.7 → Loosen → 22.5–32.5 + 90–95°</span></td>
+                            <td>6.3–7.3 → 2.3–3.3 + 90–95°</td>
+                            <td>46–52 → 17–23 + 90–95°</td>
+                            <td>Torque-to-yield, replace bolts</td>
+                        </tr>
+                        <tr>
+                            <td>Camshaft Sprocket Bolts</td>
+                            <td><span class="torque-value">78–88</span></td>
+                            <td>8.0–9.0</td>
+                            <td>58–65</td>
+                            <td>Hold cam with wrench</td>
+                        </tr>
+                        <tr>
+                            <td>Crankshaft Pulley Bolt</td>
+                            <td><span class="torque-value">132–152</span></td>
+                            <td>14–15</td>
+                            <td>98–112</td>
+                            <td>Use holder tool</td>
+                        </tr>
+                        <tr>
+                            <td>Flywheel Bolts (M/T)</td>
+                            <td><span class="torque-value">83–93</span></td>
+                            <td>8.5–9.5</td>
+                            <td>61–69</td>
+                            <td>Loctite recommended</td>
+                        </tr>
+                        <tr>
+                            <td>Drive Plate Bolts (A/T)</td>
+                            <td><span class="torque-value">93–103</span></td>
+                            <td>9.5–10.0</td>
+                            <td>69–75</td>
+                            <td>Replace washers</td>
+                        </tr>
+                        <tr>
+                            <td>Oil Drain Plug</td>
+                            <td><span class="torque-value">25–34</span></td>
+                            <td>2.5–3.5</td>
+                            <td>18–25</td>
+                            <td>New crush washer</td>
+                        </tr>
+                        <tr>
+                            <td>Spark Plugs</td>
+                            <td><span class="torque-value">20–25</span></td>
+                            <td>2.0–2.5</td>
+                            <td>15–18</td>
+                            <td>Thread by hand first</td>
+                        </tr>
+                        <tr>
+                            <td>Ignition Coil Bolts</td>
+                            <td><span class="torque-value">8–10</span></td>
+                            <td>0.8–1.0</td>
+                            <td>6–7</td>
+                            <td>Do not overtighten</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- MAINTENANCE -->
+            <section id="maintenance" class="section">
+                <div class="section-header">
+                    <h2><span>📅</span> Maintenance Schedule</h2>
+                    <p>Service intervals for the CR14DE</p>
+                </div>
+
+                <div class="card-grid">
+                    <div class="card">
+                        <h3>Every 5,000 km / 3,750 miles</h3>
+                        <p>• Engine oil & filter replacement<br>• Tire rotation & pressure check<br>• Visual inspection of belts/hoses</p>
+                        <div class="card-meta"><span>Severe conditions</span><span>High priority</span></div>
+                    </div>
+                    <div class="card">
+                        <h3>Every 10,000 km / 6,000 miles</h3>
+                        <p>• Engine oil & filter replacement<br>• Brake inspection<br>• Suspension check</p>
+                        <div class="card-meta"><span>Standard</span><span>Normal priority</span></div>
+                    </div>
+                    <div class="card">
+                        <h3>Every 20,000 km / 12,000 miles</h3>
+                        <p>• Engine air filter inspect/replace<br>• Cabin filter replacement<br>• Brake fluid inspect</p>
+                        <div class="card-meta"><span>Standard</span><span>Normal priority</span></div>
+                    </div>
+                    <div class="card">
+                        <h3>Every 40,000 km / 24,000 miles</h3>
+                        <p>• Spark plug inspection<br>• Coolant replacement<br>• Transmission fluid inspect</p>
+                        <div class="card-meta"><span>Standard</span><span>Normal priority</span></div>
+                    </div>
+                    <div class="card">
+                        <h3>Every 100,000 km / 60,000 miles</h3>
+                        <p>• Spark plug replacement<br>• Timing chain inspection (listen for rattle)<br>• VTC solenoid cleaning</p>
+                        <div class="card-meta"><span>Major service</span><span>High priority</span></div>
+                    </div>
+                    <div class="card">
+                        <h3>Every 160,000 km / 100,000 miles</h3>
+                        <p>• Timing chain replacement (preventive)<br>• Water pump inspection<br>• Coolant flush</p>
+                        <div class="card-meta"><span>Major service</span><span>High priority</span></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TROUBLESHOOTING -->
+            <section id="troubleshooting" class="section">
+                <div class="section-header">
+                    <h2><span>🔍</span> Troubleshooting Guide</h2>
+                    <p>Common CR14DE issues and diagnostics</p>
+                </div>
+
+                <div class="card-grid">
+                    <div class="card">
+                        <h3>🔊 Cold Start Rattle</h3>
+                        <p><strong>Cause:</strong> VTC solenoid sticking or timing chain tensioner bleed-down.<br><strong>Fix:</strong> Change oil to spec 5W-30. Clean/replace VTC solenoid. If persists, inspect chain tensioner.</p>
+                    </div>
+                    <div class="card">
+                        <h3>⚡ Engine Misfire</h3>
+                        <p><strong>Cause:</strong> Ignition coil degradation (common after 80k miles).<br><strong>Fix:</strong> Swap coils between cylinders to isolate. Replace faulty coil and spark plugs.</p>
+                    </div>
+                    <div class="card">
+                        <h3>🌡️ Overheating</h3>
+                        <p><strong>Cause:</strong> Thermostat failure, coolant leak, or water pump impeller erosion.<br><strong>Fix:</strong> Pressure test system. Replace thermostat (82°C). Check water pump weep hole for coolant.</p>
+                    </div>
+                    <div class="card">
+                        <h3>⛽ High Fuel Consumption</h3>
+                        <p><strong>Cause:</strong> Dirty MAF sensor, clogged injectors, or lazy O2 sensor.<br><strong>Fix:</strong> Clean MAF with sensor cleaner. Check fuel trims with scanner. Replace O2 if switching slow.</p>
+                    </div>
+                    <div class="card">
+                        <h3>💨 Oil in Spark Plug Tubes</h3>
+                        <p><strong>Cause:</strong> Valve cover gasket failure (tube seals harden with age).<br><strong>Fix:</strong> Replace valve cover gasket and tube seals. Clean coils and tubes thoroughly.</p>
+                    </div>
+                    <div class="card">
+                        <h3>🔄 Rough Idle</h3>
+                        <p><strong>Cause:</strong> Throttle body carbon buildup or vacuum leak.<br><strong>Fix:</strong> Clean electronic throttle body (do not force plate open). Smoke test for vacuum leaks.</p>
+                    </div>
+                </div>
+            </section>
+
+            <div class="no-results hidden" id="noResults">
+                No matching procedures found. Try searching for "oil", "timing", "torque", or "spark".
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        // Navigation
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show target section
+            const target = document.getElementById(sectionId);
+            if (target) {
+                target.classList.add('active');
+            }
+            
+            // Update nav items
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            event.currentTarget.classList.add('active');
+            
+            // Scroll to top
+            document.getElementById('contentArea').scrollTop = 0;
+        }
+
+        // Search functionality
+        const searchBox = document.getElementById('searchBox');
+        const noResults = document.getElementById('noResults');
+        
+        searchBox.addEventListener('input', function(e) {
+            const query = e.target.value.toLowerCase();
+            const sections = document.querySelectorAll('.section');
+            let hasResults = false;
+            
+            if (query.length === 0) {
+                // Show overview if search cleared
+                sections.forEach(s => s.classList.remove('active'));
+                document.getElementById('overview').classList.add('active');
+                noResults.classList.add('hidden');
+                return;
+            }
+            
+            sections.forEach(section => {
+                const text = section.textContent.toLowerCase();
+                const isMatch = text.includes(query);
+                
+                if (isMatch) {
+                    section.classList.add('active');
+                    hasResults = true;
+                    
+                    // Highlight matching text (simple implementation)
+                    // In production, you'd want a more sophisticated highlight
+                } else {
+                    section.classList.remove('active');
+                }
+            });
+            
+            if (!hasResults) {
+                noResults.classList.remove('hidden');
+            } else {
+                noResults.classList.add('hidden');
+            }
+        });
+
+        // Make cards clickable in search mode to focus their section
+        document.querySelectorAll('.card').forEach(card => {
+            card.addEventListener('click', function() {
+                const onclick = this.getAttribute('onclick');
+                if (onclick) {
+                    eval(onclick);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

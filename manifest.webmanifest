@@ -1,0 +1,21 @@
+{
+  "name": "Engine Bay — Offline Service Portal",
+  "short_name": "Engine Bay",
+  "description": "Offline, cross-platform portal for vehicle specs, service procedures, verified torque values, and a personal maintenance ledger.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#1a1a2e",
+  "theme_color": "#1a1a2e",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["utilities", "productivity"]
+}
